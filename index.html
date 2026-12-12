@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coin Clash — Crossover PvP</title>
+  <meta name="description" content="Jeu de combat PvP au tour par tour inspiré de Limbus Company : clash de pièces, avec des persos d'animes et de jeux vidéo.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ============ ÉCRAN TITRE / SÉLECTION ============ -->
+<section id="screen-title" class="screen">
+  <div class="title-wrap">
+    <h1>COIN <span>CLASH</span></h1>
+    <p class="tagline">Combat PvP au tour par tour · clash de pièces · crossover</p>
+
+    <div class="mode-row">
+      <button class="chip on" data-mode="local">👥 2 joueurs (même écran)</button>
+      <button class="chip" data-mode="ai">🤖 Contre l'IA</button>
+    </div>
+
+    <div class="pick-grid">
+      <div class="pick" data-side="0"><h3>Joueur 1</h3><div class="pick-list"></div></div>
+      <div class="pick" data-side="1"><h3 id="p2-title">Joueur 2</h3><div class="pick-list"></div></div>
+    </div>
+
+    <div class="title-actions">
+      <button id="btn-start" class="big-btn">⚔ COMBATTRE</button>
+      <button id="btn-rules" class="ghost-btn">Comment jouer ?</button>
+    </div>
+    <p class="footnote">Projet de fan non officiel, sans but lucratif. Voir les crédits en bas de page.</p>
+  </div>
+</section>
+
+<!-- ============ ÉCRAN DE COMBAT ============ -->
+<section id="screen-battle" class="screen hidden">
+  <div id="stage-wrap">
+    <div id="stage">
+      <div id="bg">
+        <div class="sky"></div><div class="sun"></div>
+        <div class="hills"></div><div class="ground"></div><div class="floor-lines"></div>
+      </div>
+
+      <div id="fighters">
+        <div class="fighter" id="f0"><div class="shadow"></div><div class="inner"></div></div>
+        <div class="fighter" id="f1"><div class="shadow"></div><div class="inner"></div></div>
+      </div>
+      <div id="summons"></div>
+
+      <canvas id="fx" aria-hidden="true"></canvas>
+
+      <div id="hud">
+        <div class="hud" id="hud0">
+          <div class="hud-name"></div>
+          <div class="hp-track"><div class="hp-ghost"></div><div class="hp-fill"></div></div>
+          <div class="hp-text"></div>
+          <div class="energy"></div>
+          <div class="chips"></div>
+        </div>
+        <div class="hud right" id="hud1">
+          <div class="hud-name"></div>
+          <div class="hp-track"><div class="hp-ghost"></div><div class="hp-fill"></div></div>
+          <div class="hp-text"></div>
+          <div class="energy"></div>
+          <div class="chips"></div>
+        </div>
+        <div id="turn-badge">TOUR 1</div>
+      </div>
+
+      <div id="clash">
+        <div class="crow" data-side="0"><div class="cname"></div><div class="coins"></div><div class="cpow"></div></div>
+        <div class="cvs">CLASH</div>
+        <div class="crow" data-side="1"><div class="cname"></div><div class="coins"></div><div class="cpow"></div></div>
+      </div>
+
+      <div id="popups"></div>
+      <div id="banner"></div>
+      <div id="flash"></div>
+    </div>
+  </div>
+
+  <div id="panel">
+    <div id="panel-head"></div>
+    <div id="cards"></div>
+    <div id="log"></div>
+  </div>
+
+  <div id="topbar">
+    <button id="btn-mute" title="Son">🔊</button>
+    <button id="btn-quit" title="Retour au menu">⟵ Menu</button>
+  </div>
+</section>
+
+<!-- ============ OVERLAYS ============ -->
+<div id="overlay" class="hidden">
+  <div class="ov-card">
+    <div id="ov-content"></div>
+  </div>
+</div>
+
+<footer>
+  <p><strong>Coin Clash</strong> est un projet de fan non officiel et non commercial. Les personnages et les sprites appartiennent à leurs ayants droit :
+  Megumin — KONOSUBA © Natsume Akatsuki, Kurone Mishima / KADOKAWA, KONOSUBA Fantastic Days © Sumzap, Inc. ·
+  Lapis Lazuli &amp; Grenat — Steven Universe © Cartoon Network, animation de sprite par <em>puppetsquid</em>.
+  Le gameplay s'inspire de Limbus Company (Project Moon). Aucune affiliation.</p>
+</footer>
+
+<script src="js/engine.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
