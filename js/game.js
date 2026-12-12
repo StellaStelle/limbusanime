@@ -18,7 +18,7 @@
   /* ---------- Sprites (hauteur affichée, point d'ancrage des pieds) ---------- */
   const SPR = {
     megumin: {
-      idle:   { src: 'assets/megumin_idle.png',   h: 230, ax: 0.70 },
+      idle:   { src: 'assets/megumin_idle.png',   h: 230, ax: 0.70, flip: true },
       attack: { src: 'assets/megumin_attack.png', h: 213, ax: 0.71 },
       chestY: 120, handY: 130, handDx: 55
     },
@@ -105,7 +105,7 @@
       im.className = 'spr'; im.src = c.src; im.draggable = false;
       im.style.height = c.h + 'px';
       im.style.transformOrigin = `${c.ax * 100}% 100%`;
-      im.style.transform = `translateX(${-c.ax * 100}%) scaleX(${side === 0 ? 1 : -1})`;
+      im.style.transform = `translateX(${-c.ax * 100}%) scaleX(${(side === 0 ? 1 : -1) * (c.flip ? -1 : 1)})`;
       if (pose === 'attack') im.style.display = 'none';
       inner.appendChild(im);
       imgs[pose] = im;
@@ -469,7 +469,7 @@
       const box = document.createElement('div'); box.className = 'summon';
       const im = document.createElement('img'); im.src = g.src; im.style.height = g.h + 'px';
       im.style.transformOrigin = `${g.ax * 100}% 100%`;
-      im.style.transform = `translateX(${-g.ax * 100}%) scaleX(${dir === 1 ? -1 : 1})`;
+      im.style.transform = `translateX(${-g.ax * 100}%) scaleX(${dir === 1 ? 1 : -1})`;
       box.appendChild(im); $('#summons').appendChild(box);
       let gx = F[a].x + dir * 95;
       const place = (o = 1, s = 1) => { box.style.transform = `translate(${gx}px,${GROUND}px) scale(${s})`; box.style.opacity = o; box.style.transformOrigin = '0 0'; };
